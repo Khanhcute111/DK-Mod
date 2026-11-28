@@ -32,7 +32,8 @@ jobs:
 
       - name: Copy complete source tree into DK Mod
         run: |
-          rsync -a --delete             --exclude='.git/'             --exclude='.github/workflows/'             upstream/ ./
+          mv upstream /tmp/dkmod-upstream
+          rsync -a --exclude='.git/' --exclude='.github/workflows/' /tmp/dkmod-upstream/ ./
           cat > README.md <<'EOF'
           # DK Mod
 
