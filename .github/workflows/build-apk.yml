@@ -37,7 +37,7 @@ jobs:
           packages: platform-tools
 
       - name: Install Android build components
-        run: sdkmanager --channel=3 "platforms;android-37" "cmake;3.22.1"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1"
 
       - name: Download pinned upstream source
         run: |
@@ -46,6 +46,16 @@ jobs:
             -o /tmp/upstream.tar.gz
           mkdir upstream
           tar -xzf /tmp/upstream.tar.gz --strip-components=1 -C upstream
+          # Upstream v2.8.0 requests API 37.1, not currently available on hosted runners.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("upstream/app/build.gradle.kts")
+          s = p.read_text()
+          old = "version = release(37) { minorApiLevel = 1 }"
+          if old not in s:
+              raise SystemExit("Expected upstream compileSdk 37.1 declaration was not found")
+          p.write_text(s.replace(old, "version = release(36)"))
+          PY
 
       - name: Apply DK Mod branding
         run: python3 branding/apply_branding.py
