@@ -360,7 +360,7 @@ val recordProfile = project.hasProperty("recordProfile")
 android {
     namespace = "app.morphe.manager"
     compileSdk {
-        version = release(37)
+        version = release(37) { minorApiLevel = 0 }
     }
 
     defaultConfig {
