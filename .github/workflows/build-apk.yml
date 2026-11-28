@@ -35,7 +35,7 @@ jobs:
           packages: platform-tools
 
       - name: Install Android build components
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1"
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "cmake;3.22.1"
 
       - name: Build release APK
         env:
