@@ -204,6 +204,11 @@ private fun AboutHeader() {
                 style = MaterialTheme.typography.bodyMedium,
                 color = dialogSecondaryTextColor()
             )
+            Text(
+                text = "Bản DK Mod · Tác giả: Lê Văn Duy Khánh 207",
+                style = MaterialTheme.typography.bodySmall,
+                color = dialogSecondaryTextColor()
+            )
         }
     }
 }
