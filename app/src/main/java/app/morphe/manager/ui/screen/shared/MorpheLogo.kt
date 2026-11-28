@@ -44,28 +44,20 @@ fun MorpheLauncherLogo(modifier: Modifier = Modifier) {
 }
 
 /**
- * The Morphe wordmark: the logo's M in its own colors, then the rest of the name in [textColor],
- * so it reads on whatever the theme lays under it.
+ * DK Mod wordmark mark: the K emblem, tinted by the current theme.
  */
 @Composable
 fun MorpheWordmark(
     modifier: Modifier = Modifier,
     textColor: Color = MaterialTheme.colorScheme.onSurface
 ) {
-    // Both halves share one viewport, so laid over each other they line up as the one mark
-    Box(modifier = modifier.aspectRatio(WORDMARK_ASPECT_RATIO)) {
-        Image(
-            painter = rememberPlatformPainter(R.drawable.dk_mod_mark_k),
-            contentDescription = null,
-            modifier = Modifier.matchParentSize()
-        )
-        Image(
-            painter = rememberPlatformPainter(R.drawable.dk_mod_mark_k),
-            contentDescription = null,
-            colorFilter = ColorFilter.tint(textColor),
-            modifier = Modifier.matchParentSize()
-        )
-    }
+    Image(
+        painter = rememberPlatformPainter(R.drawable.dk_mod_mark_k),
+        contentDescription = "DK Mod",
+        colorFilter = ColorFilter.tint(textColor),
+        contentScale = ContentScale.Fit,
+        modifier = modifier
+    )
 }
 
 /** Width over height of the wordmark's viewport, cut to the edges of the letters. */
