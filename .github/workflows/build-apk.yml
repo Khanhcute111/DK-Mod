@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "app/**"
+      - "patcher-core/**"
       - "branding/**"
       - "assets/**"
       - ".github/workflows/build-apk.yml"
