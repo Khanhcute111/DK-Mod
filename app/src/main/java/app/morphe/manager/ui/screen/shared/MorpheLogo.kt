@@ -44,7 +44,7 @@ fun MorpheLauncherLogo(modifier: Modifier = Modifier) {
 }
 
 /**
- * DK Mod wordmark mark: the K emblem, tinted by the current theme.
+ * DK Mod wordmark mark, using the K emblem in the current theme color.
  */
 @Composable
 fun MorpheWordmark(
