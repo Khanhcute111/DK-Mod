@@ -9,19 +9,9 @@ plugins {
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.devtools)
-    alias(libs.plugins.google.services) apply false
+    alias(libs.plugins.google.services)
     alias(libs.plugins.licensee)
     signing
-}
-
-// Apply Firebase's Google Services plugin only when this DK Mod application ID is
-// registered in the supplied Firebase project. The upstream JSON belongs to Morphe's
-// application ID and must not be falsely reused for app.dkmod.manager.
-val dkModFirebaseConfig = file("google-services.json")
-if (dkModFirebaseConfig.exists() &&
-    dkModFirebaseConfig.readText().contains("\"package_name\": \"app.dkmod.manager\"")
-) {
-    apply(plugin = "com.google.gms.google-services")
 }
 
 /** The patcher host for the embedded JVM, see [embeddedJvmAssets]. */
@@ -364,7 +354,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.dkmod.manager"
+        applicationId = "app.morphe.manager"
         minSdk = 26
 
         versionName = version.toString()
