@@ -26,11 +26,6 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
@@ -39,12 +34,8 @@ jobs:
       - name: Install Android build components
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1"
 
-      - name: Install JavaScript build dependencies
-        run: npm ci
-
       - name: Build release APK
         run: ./gradlew :app:assembleRelease -PsignAsDebug -x test
-        working-directory: upstream
 
       - name: Upload DK Mod APK
         uses: actions/upload-artifact@v4
