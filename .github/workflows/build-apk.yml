@@ -1,0 +1,62 @@
+name: Build DK Mod APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "branding/**"
+      - "assets/**"
+      - ".github/workflows/build-apk.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out DK Mod branding
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Download pinned upstream source
+        run: |
+          curl -L --fail --retry 3 \
+            https://github.com/MorpheApp/morphe-manager/archive/refs/tags/v2.8.0.tar.gz \
+            -o /tmp/upstream.tar.gz
+          mkdir upstream
+          tar -xzf /tmp/upstream.tar.gz --strip-components=1 -C upstream
+
+      - name: Apply DK Mod branding
+        run: python3 branding/apply_branding.py
+
+      - name: Install JavaScript build dependencies
+        run: npm ci
+        working-directory: upstream
+
+      - name: Build release APK
+        run: ./gradlew :app:assembleRelease -PsignAsDebug -x test
+        working-directory: upstream
+
+      - name: Upload DK Mod APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DK-Mod-v2.8.0-APK
+          path: upstream/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30
