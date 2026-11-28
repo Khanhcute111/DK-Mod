@@ -604,7 +604,7 @@ tasks {
  * of that icon would lose it on update. A background's color can change freely.
  */
 val launcherIconMarks = linkedMapOf(
-    "color" to "dk_mod_icon",
+    "color" to "dk_mod_mark_k",
     "white" to "ic_launcher_foreground_white",
     "black" to "ic_launcher_foreground_black"
 )
