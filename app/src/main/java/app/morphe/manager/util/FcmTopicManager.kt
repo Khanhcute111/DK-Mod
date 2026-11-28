@@ -64,7 +64,15 @@ fun syncFcmTopics(
     useManagerPrereleases: Boolean,
     usePatchesPrereleases: Boolean = false,
 ) {
-    val messaging = FirebaseMessaging.getInstance()
+    // DK Mod has its own application ID and must not load Morphe's Firebase registration.
+    // Without a DK-specific google-services.json, FCM is unavailable; WorkManager remains
+    // the fallback for update checks. Do not let Firebase initialization crash app startup.
+    val messaging = try {
+        FirebaseMessaging.getInstance()
+    } catch (error: IllegalStateException) {
+        Log.w(TAG, "FCM is not configured for this build; using WorkManager fallback", error)
+        return
+    }
 
     if (!notificationsEnabled) {
         FcmTopics.all.forEach { topic ->
