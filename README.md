@@ -1,26 +1,19 @@
 # DK Mod
 
-A personal, community-maintained Android app patcher fork based on the GPL-3.0-licensed Morphe Manager project.
-
-## Branding
+DK Mod is an independently branded personal fork/build of Morphe Manager.
 
 - App name: **DK Mod**
-- Package ID: `app.dkmod.manager`
-- App launcher icon: the custom cat illustration supplied by the project owner
-- App background: the supplied outdoor mirror portrait
-- About screen identifies this build as **DK Mod • by DK**
+- Android application ID: `app.dkmod.manager`
+- Launcher icon: custom cat illustration supplied by the project owner
+- Background: custom outdoor mirror portrait supplied by the project owner
+- Upstream base: Morphe Manager `v2.8.0`
 
-## Build
+## Build APK
 
-Open **Actions → Build DK Mod APK → Run workflow**. The workflow downloads the upstream source at the pinned `v2.8.0` release, applies the custom branding overlay from this repository, builds the release APK, and uploads it as a workflow artifact.
-
-The APK is signed with the Android debug key for personal testing. It is not a Play Store release. Install it as a separate app; it uses its own package ID and signing key.
+Open **Actions → Build DK Mod APK**. The workflow builds directly from the complete source tree stored in this repository and uploads the APK as an artifact.
 
 ## Source and license
 
-DK Mod is a modified build of [Morphe Manager](https://github.com/MorpheApp/morphe-manager), pinned to [v2.8.0](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.8.0). The upstream project is licensed under **GNU GPL v3.0**. Its copyright notices and license are retained in the downloaded source tree used by the build. This repository contains the branding overlay and build workflow; the upstream source remains available at the link above.
+This repository includes the complete modified source tree from [Morphe Manager](https://github.com/MorpheApp/morphe-manager), pinned to [v2.8.0](https://github.com/MorpheApp/morphe-manager/tree/v2.8.0). The upstream project is licensed under **GNU GPL v3.0**. The upstream LICENSE, copyright notices and attribution are retained. DK Mod is an independent fork and is not affiliated with or endorsed by the upstream maintainers.
 
-DK Mod is an independent community fork and is not affiliated with or endorsed by the upstream developers.
-
-
-Build environment note: API 37.1 preview components are requested from the Android SDK preview channel by the workflow.
+The DK Mod branding overlay and build workflows are maintained in this repository.
