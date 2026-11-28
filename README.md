@@ -16,4 +16,10 @@ Open **Actions → Build DK Mod APK**. The workflow builds directly from the com
 
 This repository includes the complete modified source tree from [Morphe Manager](https://github.com/MorpheApp/morphe-manager), pinned to [v2.8.0](https://github.com/MorpheApp/morphe-manager/tree/v2.8.0). The upstream project is licensed under **GNU GPL v3.0**. The upstream LICENSE, copyright notices and attribution are retained. DK Mod is an independent fork and is not affiliated with or endorsed by the upstream maintainers.
 
-The DK Mod branding overlay and build workflows are maintained in this repository.
+## DK Mod author and branding
+
+- Project name: **DK Mod**
+- Project author / maintainer: **Lê Văn Duy Khánh 207**
+- Repository: https://github.com/Khanhcute111/DK-Mod
+
+The DK Mod name, custom app icon, supplied background artwork, branding assets and original modifications in this repository are attributed to Lê Văn Duy Khánh 207. This attribution does not replace or remove the upstream copyright notices or the GPL-3.0 license applying to the derivative source.
