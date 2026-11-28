@@ -21,3 +21,6 @@ The APK is signed with the Android debug key for personal testing. It is not a P
 DK Mod is a modified build of [Morphe Manager](https://github.com/MorpheApp/morphe-manager), pinned to [v2.8.0](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.8.0). The upstream project is licensed under **GNU GPL v3.0**. Its copyright notices and license are retained in the downloaded source tree used by the build. This repository contains the branding overlay and build workflow; the upstream source remains available at the link above.
 
 DK Mod is an independent community fork and is not affiliated with or endorsed by the upstream developers.
+
+
+Build environment note: API 37.1 preview components are requested from the Android SDK preview channel by the workflow.
