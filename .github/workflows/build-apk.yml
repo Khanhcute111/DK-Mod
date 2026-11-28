@@ -41,7 +41,7 @@ jobs:
         env:
           # Optional fine-grained/classic PAT with read:packages for Morphe's Maven registry.
           GITHUB_TOKEN: ${{ secrets.MORPHE_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
-        run: ./gradlew :app:assembleRelease -PsignAsDebug -x test
+        run: ./gradlew :app:testReleaseUnitTest :app:assembleRelease -PsignAsDebug
 
       - name: Upload DK Mod APK
         uses: actions/upload-artifact@v4
