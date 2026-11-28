@@ -33,7 +33,7 @@ import app.morphe.manager.R
 @Composable
 fun MorpheLauncherLogo(modifier: Modifier = Modifier) {
     Image(
-        painter = rememberPlatformPainter(R.drawable.ic_launcher_foreground),
+        painter = rememberPlatformPainter(R.drawable.dk_mod_mark_k),
         contentDescription = null,
         contentScale = ContentScale.Fit,
         modifier = modifier.graphicsLayer {
@@ -55,12 +55,12 @@ fun MorpheWordmark(
     // Both halves share one viewport, so laid over each other they line up as the one mark
     Box(modifier = modifier.aspectRatio(WORDMARK_ASPECT_RATIO)) {
         Image(
-            painter = rememberPlatformPainter(R.drawable.ic_morphe_wordmark_letter),
+            painter = rememberPlatformPainter(R.drawable.dk_mod_mark_k),
             contentDescription = null,
             modifier = Modifier.matchParentSize()
         )
         Image(
-            painter = rememberPlatformPainter(R.drawable.ic_morphe_wordmark_text),
+            painter = rememberPlatformPainter(R.drawable.dk_mod_mark_k),
             contentDescription = null,
             colorFilter = ColorFilter.tint(textColor),
             modifier = Modifier.matchParentSize()
@@ -90,7 +90,7 @@ fun rememberMorpheLogoBitmap(): ImageBitmap? {
     val context = LocalContext.current
     return remember(context) {
         runCatching {
-            val drawable = ContextCompat.getDrawable(context, R.drawable.ic_mpp) ?: return@runCatching null
+            val drawable = ContextCompat.getDrawable(context, R.drawable.dk_mod_mark_k) ?: return@runCatching null
             val size = 96
             // The path spans nearly the full viewport, so inset it to Material's 20dp live area
             val inset = size / 24
