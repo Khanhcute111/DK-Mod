@@ -6,7 +6,7 @@ preserved. Only user-visible branding and this fork's application ID are changed
 """
 from pathlib import Path
 import re
-import shutil
+import base64
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "upstream"
@@ -47,8 +47,8 @@ base_strings.write_text(content, encoding="utf-8")
 # backgrounds, so the app keeps its existing motion and readability.
 drawable = SOURCE / "app/src/main/res/drawable-nodpi"
 drawable.mkdir(parents=True, exist_ok=True)
-shutil.copy2(ROOT / "assets/dk_mod_background.webp", drawable / "dk_mod_background.webp")
-shutil.copy2(ROOT / "assets/dk_mod_icon.webp", drawable / "dk_mod_icon.webp")
+(drawable / "dk_mod_background.webp").write_bytes(base64.b64decode((ROOT / "assets/dk_mod_background.webp.b64").read_text(encoding="ascii")))
+(drawable / "dk_mod_icon.webp").write_bytes(base64.b64decode((ROOT / "assets/dk_mod_icon.webp.b64").read_text(encoding="ascii")) )
 
 animated = SOURCE / "app/src/main/java/app/morphe/manager/ui/screen/shared/AnimatedBackground.kt"
 code = animated.read_text(encoding="utf-8")
